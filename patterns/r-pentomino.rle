@@ -1,0 +1,4 @@
+#N R-pentomino
+#C A 5-cell methuselah: it takes 1103 generations to settle on an unbounded board.
+x = 3, y = 3, rule = B3/S23
+b2o$2ob$bo!
