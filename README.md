@@ -23,9 +23,11 @@ The GIF is made from frames decoded out of <code>demo/life.h264</code>.</sub>
 
 I have always been fascinated by **Conway's Game of Life**: a handful of rules on a grid of cells, and out of them come gliders, guns and patterns that never settle.
 
-Then [@alesha-pro](https://github.com/alesha-pro) published [weird-silicon](https://github.com/alesha-pro/weird-silicon), which **compiles a 32-layer CNN into a standard `.h264` file**. HIs experiment [01-silicon-bframe](https://github.com/alesha-pro/weird-silicon/tree/main/01-silicon-bframe) turns H.264 weighted bi-prediction into multiply-adds and the decoder's clipping into a ReLU, then lets any decoder run the network. Running Life on the same trick was a natural experiment.
+Then [@alesha-pro](https://github.com/alesha-pro) published [weird-silicon](https://github.com/alesha-pro/weird-silicon), which **compiles a 32-layer CNN into a standard `.h264` file**. His experiment [01-silicon-bframe](https://github.com/alesha-pro/weird-silicon/tree/main/01-silicon-bframe) turns H.264 weighted bi-prediction into multiply-adds and the decoder's clipping into a ReLU, then lets any decoder run the network. Running Life on the same trick was a natural experiment.
 
 Life needs **a hand-written rule instead of a trained network**, and it fits in 6 B-frames per generation, in integer arithmetic only. It is bit-exact on the decoders I tried. A fun experiment in the spirit of Alesha's work, with **no claim beyond that**: the [limits](#limits) section says how slow it is.
+
+**After building it, I found [fMindstormer/h264cpu](https://github.com/fMindstormer/h264cpu)**, which uses the same tool (explicit weighted prediction, also 6 frames per Life generation) and goes much further: Life on a torus, spiral waves, Turing patterns and a stored-program CPU that finds primes, checked on more decoders, Apple VideoToolbox and browsers included. Go and look at it. Next to it, this repo is a smaller take with a few extras of its own: an NVDEC check, a `reseed.py` that proves the program bytes never change, and a benchmark against numpy and torch.
 
 ## Try it
 
@@ -149,6 +151,7 @@ tools/render_figures.py     builds the GIF and the figure from decoded frames
 ## Credits
 
 - [alesha-pro/weird-silicon](https://github.com/alesha-pro/weird-silicon), for the idea of computing with B-frames. `h264_codec.py`, its bitstream writer and bit-exact simulator, is used here unchanged apart from a provenance header (MIT, see `codec_life/LICENSE.weird-silicon`).
+- [fMindstormer/h264cpu](https://github.com/fMindstormer/h264cpu), the same idea pushed much further (found after this was built).
 - John Conway's Game of Life (1970), and Bill Gosper's glider gun (1970).
 
 MIT license, see [LICENSE](LICENSE).
